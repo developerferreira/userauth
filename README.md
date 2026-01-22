@@ -1,18 +1,68 @@
-# React + Vite
+# UserAuth
+Um projeto full stack de autenticação de usuários. O projeto permite a criação de contas e login seguro, onde é redirecionado a uma página protegida do usuário. Essa página contém informações sobre a própria conta, e permite fazer logout e exclusão da conta.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<hr>
 
-Currently, two official plugins are available:
+## O que este projeto faz?
+- Criação de conta do usuário
+- Login com validação de dados
+- Redirecionamento após logar com sucesso
+- Visualização de informações da conta
+- Logout e exclusão de conta.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+<hr>
 
-## React Compiler
+## Linguagens e ferramentas usadas:
+### Front-End
+- React
+- Javascript
+- styled-components
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+### Back-End
+- Node.Js
+- Express
+- MongoDB
+- Mongoose
 
-Note: This will impact Vite dev & build performances.
+### Versionamento e segurança
+- Git
+- Dotenv
 
-## Expanding the ESLint configuration
+<hr>
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Como usar?
+### Pré-requisitos
+- NodeJS
+- MongoDB Atlas
+
+Clone o repositório e abra a pasta do projeto
+```bash
+git clone https://github.com/developerferreira/userauth.git
+cd userauth
+```
+
+Instale as dependências
+```bash
+npm install
+```
+
+Configure um cluster no MongoDB Atlas e salve a URI para usá-la abaixo.
+
+
+Abra a pasta `src` e crie um arquivo `.env` com a seguinte variável
+```bash
+URI=linkAqui
+```
+
+### Iniciar Front-End:
+Inicie o site usando o comando
+```bash
+npm run dev
+```
+
+### Iniciar Back-End:
+Agora, para iniciar o servidor é necessário entrar na pasta `src` :
+```bash
+cd src
+node server.js
+```

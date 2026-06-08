@@ -92,6 +92,10 @@ export const RegisterContainer = styled.div`
             cursor: pointer;
             background-color: #3195e6;
         }
+
+        &:active {
+            background-color: #2a74b3;
+        }
     }
 
     @media (max-width: 700px) {

@@ -1,11 +1,13 @@
 # UserAuth
-Um projeto full stack de autenticação de usuários. O projeto permite a criação de contas e login seguro, onde é redirecionado a uma página protegida do usuário. Essa página contém informações sobre a própria conta, e permite fazer logout e exclusão da conta.
+Um projeto full stack de autenticação de usuários. O projeto permite a criação de contas e login seguro, além de uma página principal protegida para usuários logados. Essa página contém informações sobre a conta do usuário, e permite fazer logout e exclusão da conta.
 
 <hr>
 
 ## O que este projeto faz?
 - Criação de conta do usuário
 - Login com validação de dados
+- Criptografa a senha do usuário usando bcrypt
+- Valida a identidade do usuário com JWT.
 - Redirecionamento após logar com sucesso
 - Visualização de informações da conta
 - Logout e exclusão de conta.
@@ -27,6 +29,8 @@ Um projeto full stack de autenticação de usuários. O projeto permite a criaç
 ### Versionamento e segurança
 - Git
 - Dotenv
+- Bcrypt
+- Jsonwebtoken
 
 <hr>
 
@@ -49,9 +53,11 @@ npm install
 Configure um cluster no MongoDB Atlas e salve a URI para usá-la abaixo.
 
 
-Abra a pasta `src` e crie um arquivo `.env` com a seguinte variável
+Abra a pasta `src` e crie um arquivo `.env` com as seguintes variáveis
 ```bash
 URI=linkAqui
+SECRET=seuSecret
+PORT=3000 (opcional)
 ```
 
 ### Iniciar Front-End:

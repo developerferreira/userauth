@@ -10,16 +10,12 @@ function Login() {
 
   async function onLoginButtonClick() {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/; // 8 caracteres, sendo pelo menos uma letra e um número
 
     if (!emailRef.current.value || !passwordRef.current.value) {
       alert("Por favor, preencha todos os campos.")
       return false
     } else if (!emailRegex.test(emailRef.current.value)) {
       alert("Por favor, insira um email válido.")
-      return false
-    } else if (!passwordRegex.test(passwordRef.current.value)) {
-      alert("A senha deve ter no mínimo 8 caracteres, incluindo pelo menos uma letra e um número.")
       return false
     }
     
@@ -45,6 +41,7 @@ function Login() {
       }
 
       localStorage.setItem('user', JSON.stringify(data.user));
+      localStorage.setItem('token', data.token);
       navigate('/home');
     } catch (err) {
       alert("Erro ao fazer login. Por favor, tente novamente mais tarde.");

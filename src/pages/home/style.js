@@ -29,6 +29,11 @@ export const Btn = styled.button`
     background-color: #3BA6FF;
     border-color: #3BA6FF;
   }
+
+  &:active {
+    background-color: #1E90FF;
+    border-color: #1E90FF;
+  }
 `;
 
 export const logoutBtn = styled.button`
@@ -46,6 +51,11 @@ export const logoutBtn = styled.button`
     background-color: #FF3B3B;
     border-color: #FF3B3B;
   }
+
+  &:active {
+    background-color: #FF1E1E;
+    border-color: #FF1E1E;
+  }
 `;
 
 export const deleteBtn = styled.button`
@@ -60,7 +70,12 @@ export const deleteBtn = styled.button`
 
   &:hover {
     background-color: black;
-    border-color: black;
+    border-color: transparent;
+  }
+
+  &:active {
+    background-color: #333;
+    border-color: transparent;
   }
 `;
 

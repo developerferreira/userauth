@@ -9,14 +9,27 @@ function Home() {
   const [showInfo, setShowInfo] = useState(false);
 
   useEffect(() => {
-    const storedUser = localStorage.getItem('user');
-    
-    if (!storedUser) {
-      navigate('/login');
-      return;
-    }
+    const user = localStorage.getItem('user');
+    const token = localStorage.getItem('token');
 
-    setUser(JSON.parse(storedUser));
+    fetch('http://localhost:3000/me', {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem('token')}`
+      }
+    }).then(res => {
+      if (!res.ok) {
+        throw new Error('Token inválido ou expirado.');
+      }
+
+      return res.json();
+    }).then(userData => {
+      setUser(userData);
+    }).catch((err) => {
+      console.error('Erro ao validar token:', err);
+      localStorage.removeItem('user');
+      localStorage.removeItem('token');
+      navigate('/login');
+    });
   }, [navigate]);
 
   if (!user) return null;
@@ -26,19 +39,25 @@ function Home() {
   }
 
   function logout() {
+    localStorage.removeItem('token');
     localStorage.removeItem('user');
     navigate('/login');
   }
 
   function deleteAcc() {
-
-    const confirmDelete = window.confirm('Você tem certeza?');
+    const confirmDelete = window.confirm('Você tem certeza que deseja excluir sua conta? Esta ação é permanente.');
     if (!confirmDelete) return;
 
-    fetch(`http://localhost:3000/delete-account/${user._id}`)
+    fetch(`http://localhost:3000/delete-account`, {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem('token')}`
+      }
+    })
       .then(response => response.json())
       .then(data => {
-        console.log(data.message);
+        alert(data.message);
+        localStorage.removeItem('token');
         localStorage.removeItem('user');
         navigate('/register');
       })
@@ -90,7 +109,7 @@ function Home() {
           <styled.Txt onClick={goToGithub}>Feito por <styled.TxtDestaque>Felipe Ferreira</styled.TxtDestaque></styled.Txt>
           
           <styled.GithubIcon>
-            <i class="bi bi-github" onClick={goToGithub}></i>
+            <i className="bi bi-github" onClick={goToGithub}></i>
           </styled.GithubIcon>
         </styled.Footer>
 
